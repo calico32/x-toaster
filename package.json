@@ -1,0 +1,33 @@
+{
+  "name": "x-toaster",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "types": "./dist/toaster.d.ts",
+    "default": "./dist/toaster.min.js"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/calico32/x-toaster.git"
+  },
+  "files": [
+    "dist/toaster.js",
+    "dist/toaster.js.map",
+    "dist/toaster.d.ts",
+    "dist/toaster.d.ts.map",
+    "dist/toaster.min.js",
+    "dist/toaster.min.js.map",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc && esbuild src/toaster.ts --bundle --format=esm --minify --sourcemap --outfile=dist/toaster.min.js",
+    "prepack": "bun run build && bun run report-size",
+    "report-size": "sh scripts/report-size.sh"
+  }
+}

@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+
+x-toaster {
+  @apply fixed right-4 bottom-4;
+}
+
+x-toast {
+  opacity: 0;
+  @apply transition duration-300 absolute w-max -translate-x-full;
+}
+
+x-toast:state(visible) {
+  opacity: 100%;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
